@@ -55,6 +55,11 @@ declare global {
       hrefNotPresent(selector: string): Chainable<Element>
       shouldContainsText(selector:string, expectedText: string): Chainable<Element>
       shouldHaveText(selector:string, expectedText: string): Chainable<Element>
+      getIframe(iFrameselector:string,iframeElement:string): Chainable<Element>
+      iFrameisVisible(iFrameselector:string): Chainable<Element>
+      iframeElementhasText(iFrameselector:string,iframeElement:string, expectedText:string): Chainable<Element>
+      iFrameattributeIsPresent(iFrameselector: string, iframeElement: string,attributeName:string, attributeValue: string): Chainable<Element>
+      setViewport(deviceType:string):void
     }
 
     interface JQuery {

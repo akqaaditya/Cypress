@@ -1,10 +1,10 @@
 
 const
-    searchBox = '.gLFyf'
-const cookiesBanner = 'nr-cookie-notification'
-const cookiesAllowButton = '.nr-cookie-notification__cta>button'
-const manageCookiesPref = '.nr-cookie-notification__cta>a'
-const cookiesBannerHeading = '.nr-cookie-notification__title'
+    searchBox = '.gLFyf',
+cookiesBanner = 'nr-cookie-notification',
+cookiesAllowButton = '.nr-cookie-notification__cta>button',
+manageCookiesPref = '.nr-cookie-notification__cta>a',
+cookiesBannerHeading = '.nr-cookie-notification__title'
 
 class Castrol {
     static gettextbox = () => {

@@ -16,5 +16,10 @@ class UrlUtils {
       cy.visit(url)
     })
   }
+  static getaraliFrmaePage(){
+    return this.getUrlFromJson(Cypress.env('environment'), 'aralOnlineServices').then((url)=>{
+      cy.visit(url)
+    })
+  }
 }
 export default UrlUtils

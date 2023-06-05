@@ -5,5 +5,8 @@
   "email" : "xyz@gmail.com",
   "password" : "xyz",
   "loginEmail" : "vca.uat++mobiletest@gmail.com",
-  "loginPwd" : "Test@1234"
+  "loginPwd" : "Test@1234",
+  "expectedText" : "JOIN NOW",
+  "imageUrl": "assets/images/qa_slide_new.png",
+  "tagName" : "src"
 }

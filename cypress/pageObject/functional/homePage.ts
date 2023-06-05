@@ -1,71 +1,64 @@
 
-const 
-    profileIcon = ':nth-child(4) > .vca-sm-list .vca-lightbox-trigger > .vca-icn-profile'
-    const emailFiled = '#login-form-ajax_j_username'
-    const password = '#login-form-ajax_j_password'
-    const submitButton = '.auto-test-forms-button-submit[value="Submit"] '
-    const myaccountHeading = '.vca-ma-parent.vca-section'
-    const createAccountTab = '.vca-register-tab'
-    const createAccountFN = 'input[name="first_name1"]'
-    const createAccountLN = 'input[name="last_name1"]'
-    const locationDropdown = 'select[name="website_ country"]'
-    const createAccountEmail = 'input[name="email_address"]'
-    const createAccountPwd = 'input[name="password"]'
-    const createAccountSubmitButton = '.base-js-submit-button[value="CREATE AN ACCOUNT"]'
+const
+    profileIcon = ':nth-child(4) > .vca-sm-list .vca-lightbox-trigger > .vca-icn-profile',
+    emailField = '//input[@id="login-form-ajax_j_username"]',
+    password = '#login-form-ajax_j_password',
+    submitButton = '.auto-test-forms-button-submit[value="Submit"] ',
+    myaccountHeading = '.vca-ma-parent.vca-section',
+    createAccountTab = '.vca-register-tab',
+    createAccountFN = 'input[name="first_name1"]',
+    createAccountLN = 'input[name="last_name1"]',
+    locationDropdown = 'select[name="website_ country"]',
+    createAccountEmail = 'input[name="email_address"]',
+    createAccountPwd = 'input[name="password"]',
+    createAccountSubmitButton = '.base-js-submit-button[value="CREATE AN ACCOUNT"]'
 
 
 class HomePage {
 
 
- getProfileIcon = () => {
-      //  return cy.get(searchBox)
-      return cy.get(profileIcon)
-  }
-   //  static getProfileIcon = () =>{
-   //     return cy.get(profileIcon)
-   //  }
-
-   getEmailTextBox()
-    {
-       return cy.get(emailFiled)
+    getProfileIcon = () => {
+        return cy.get(profileIcon)
     }
-    getPasswordTextBox()
-    {
+
+    getEmailTextBox() {
+        return cy.xpath(emailField)
+    }
+    getPasswordTextBox() {
         return cy.get(password)
     }
-    getSubmitButton()
-    {
-         return cy.get(submitButton)
+    getSubmitButton() {
+        return cy.get(submitButton)
 
     }
     getmyAccountHeading = () => {
         return myaccountHeading
     }
-    getCreatAccountTab =() => {
+    getCreatAccountTab = () => {
         return cy.get(createAccountTab)
     }
-   getcreateAccountFN =() => {
+    getcreateAccountFN = () => {
         return cy.get(createAccountFN)
     }
-    getcreateAccountLN =() => {
+    getcreateAccountLN = () => {
         return cy.get(createAccountLN)
     }
-    getlocationDropdown =() => {
+    getlocationDropdown = () => {
         return cy.get(locationDropdown)
     }
-    getscrollcreateAccountEmail =() => {
+    getscrollcreateAccountEmail = () => {
         return createAccountEmail
     }
 
-    getcreateAccountEmail =() => {
+    getcreateAccountEmail = () => {
         return cy.get(createAccountEmail)
     }
-    getcreateAccountPassword =() => {
+    getcreateAccountPassword = () => {
         return cy.get(createAccountPwd)
     }
-    getcreateAccountSubmitButton =() => {
+    getcreateAccountSubmitButton = () => {
         return cy.get(createAccountSubmitButton)
     }
-  }
-  
-  export default HomePage
+}
+
+export default HomePage

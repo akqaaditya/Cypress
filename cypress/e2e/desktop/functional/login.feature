@@ -1,6 +1,6 @@
 
 Feature: Login Scenarios
-@Sanity @Regression
+@Sanity @Regression @login
 
 Scenario Outline: Login with valid credentials
 Given I navigate to the homepage

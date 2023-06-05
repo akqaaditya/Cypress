@@ -1,7 +1,7 @@
 
 Feature: Registration Scenarios
 
-@Sanity @Regression
+@Sanity @Regression @registration
 
 Scenario: Creating a new account
 Given I navigate to the homepage

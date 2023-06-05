@@ -16,10 +16,13 @@
 // Import commands.js using ES2015 syntax:
 import './assertions'
 import './commands'
+import './iFrameCommands'
+import './viewPortCommands'
 import 'cypress-cucumber-preprocessor/steps'
 import 'cypress-real-events/support'
 import 'cypress-xpath'
 import 'cypress-mochawesome-reporter/register'
+import 'cypress-iframe'
 // Alternatively you can use CommonJS syntax:
 // require('./commands')
 

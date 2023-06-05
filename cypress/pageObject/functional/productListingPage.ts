@@ -1,13 +1,13 @@
-    const profileIcon = ':nth-child(4) > .vca-sm-list .vca-lightbox-trigger > .vca-icn-profile'
-    const emailFiled = '#login-form-ajax_j_username'
-    const password = '#login-form-ajax_j_password'
-    const submitButton = '.auto-test-forms-button-submit[value="Submit"] '
-    const myaccountHeading = '.vca-ma-parent.vca-section'
-    const createAccountTab = '[type="button"].vca-register-tab'
-    const locationDropdown = 'select[name="fn_country"]>option'
-    const createAccountEmail = '#login-form-ajax-ww_j_username'
-    const createAccountPwd = '#login-form-ajax-ww_j_password'
-    const createAccountSubmitButton = '.base-js-submit-button[value="Submit"]'
+    const profileIcon = ':nth-child(4) > .vca-sm-list .vca-lightbox-trigger > .vca-icn-profile',
+     emailFiled = '#login-form-ajax_j_username',
+     password = '#login-form-ajax_j_password',
+     submitButton = '.auto-test-forms-button-submit[value="Submit"]',
+     myaccountHeading = '.vca-ma-parent.vca-section',
+     createAccountTab = '[type="button"].vca-register-tab',
+     locationDropdown = 'select[name="fn_country"]>option',
+     createAccountEmail = '#login-form-ajax-ww_j_username',
+     createAccountPwd = '#login-form-ajax-ww_j_password',
+     createAccountSubmitButton = '.base-js-submit-button[value="Submit"]'
 
 
 class HomePage {
