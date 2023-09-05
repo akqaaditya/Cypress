@@ -1,0 +1,13 @@
+{
+  "firstName" : "Hob",
+  "lastName" : "bob",
+  "location" : "AU",
+  "email" : "xyz@gmail.com",
+  "password" : "xyz",
+  "loginEmail" : "aditya.pare+auto@akqa.com",
+  "loginPwd" : "Test1234",
+  "confrimPwd" : "Test1234",
+  "expectedText" : "JOIN NOW",
+  "imageUrl": "assets/images/qa_slide_new.png",
+  "tagName" : "src"
+}

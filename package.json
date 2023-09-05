@@ -1,0 +1,37 @@
+{
+  "name": "newauto",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "npx cypress run",
+    "chromeTest": "npx run test --browser chrome"
+  },
+  "keywords": [
+    "cypress"
+  ],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "-": "^0.0.1",
+    "@shelex/cypress-allure-plugin": "^2.40.0",
+    "@types/cypress-cucumber-preprocessor": "^4.0.1",
+    "allure-commandline": "^2.22.4",
+    "cy-verify-downloads": "^0.1.5",
+    "cypress": "^12.17.3",
+    "cypress-cucumber-preprocessor": "^4.3.1",
+    "cypress-iframe": "^1.0.1",
+    "cypress-localstorage-commands": "^2.2.3",
+    "cypress-mochawesome-reporter": "^3.4.0",
+    "cypress-xpath": "^2.0.1",
+    "typescript": "^5.0.3"
+  },
+  "cypress-cucumber-preprocessor": {
+    "nonGlobalStepDefinitions": true,
+    "step_definitions": "cypress/e2e/desktop/functional"
+  },
+  "dependencies": {
+    "cypress-real-events": "^1.7.6",
+    "prettier": "^2.8.8"
+  }
+}
