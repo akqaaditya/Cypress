@@ -1,6 +1,14 @@
+<<<<<<< HEAD
 .DS_Store
 **/node_modules/*
 package-lock.json
 screenshots
 videos
+=======
+.DS_Store
+**/node_modules/*
+package-lock.json
+screenshots
+videos
+>>>>>>> 9a1ba3405c56a7205283e6adfaeb19f9d8108f4c
 mochawesome-report

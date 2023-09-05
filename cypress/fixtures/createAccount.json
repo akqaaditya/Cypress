@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 {
   "firstName" : "Hob",
   "lastName" : "bob",
@@ -11,3 +12,17 @@
   "imageUrl": "assets/images/qa_slide_new.png",
   "tagName" : "src"
 }
+=======
+{
+  "firstName" : "Hob",
+  "lastName" : "bob",
+  "location" : "AU",
+  "email" : "xyz@gmail.com",
+  "password" : "xyz",
+  "loginEmail" : "vca.uat++mobiletest@gmail.com",
+  "loginPwd" : "Test@1234",
+  "expectedText" : "JOIN NOW",
+  "imageUrl": "assets/images/qa_slide_new.png",
+  "tagName" : "src"
+}
+>>>>>>> 9a1ba3405c56a7205283e6adfaeb19f9d8108f4c
