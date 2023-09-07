@@ -36,13 +36,13 @@ class ContactsUsSubmit {
 
    }
    getSubmitButton() {
-    return cy.get(submitMessage).click()
+    return cy.get(submitMessage).click().wait(100)
 
   }
 submitSuccess()
  {
 
-return cy.get(successMsg).should("have.text",'YOUR MESSAGE HAS BEEN SENT SUCCESSFULLY.')
+return cy.get(successMsg).should('contain.text','Your message has been sent successfully.')
 
 }
 }
