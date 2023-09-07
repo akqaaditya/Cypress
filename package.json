@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 {
   "name": "newauto",
   "version": "1.0.0",
@@ -36,38 +35,3 @@
     "prettier": "^2.8.8"
   }
 }
-=======
-{
-  "name": "newauto",
-  "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
-  "scripts": {
-    "test": "npx cypress run",
-    "chromeTest": "npx run test --browser chrome"
-  },
-  "keywords": [
-    "cypress"
-  ],
-  "author": "",
-  "license": "ISC",
-  "devDependencies": {
-    "@types/cypress-cucumber-preprocessor": "^4.0.1",
-    "cy-verify-downloads": "^0.1.5",
-    "cypress": "^12.9.0",
-    "cypress-cucumber-preprocessor": "^4.3.1",
-    "cypress-iframe": "^1.0.1",
-    "cypress-mochawesome-reporter": "^3.4.0",
-    "cypress-xpath": "^2.0.1",
-    "typescript": "^5.0.3"
-  },
-  "cypress-cucumber-preprocessor": {
-    "nonGlobalStepDefinitions": true,
-    "step_definitions": "cypress/e2e/desktop/functional"
-  },
-  "dependencies": {
-    "cypress-real-events": "^1.7.6",
-    "prettier": "^2.8.8"
-  }
-}
->>>>>>> 9a1ba3405c56a7205283e6adfaeb19f9d8108f4c
