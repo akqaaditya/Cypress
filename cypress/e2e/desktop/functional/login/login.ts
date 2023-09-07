@@ -32,7 +32,6 @@ And('I enter {string} in email textbox', (email) => {
 And('I enter {string} in password textbox', (password) => {
   homePage.getPasswordTextBox().type(password);
 })
-
 When('I click on submit button', () => {
   homePage.getSubmitButton().click().wait(100)
 })
