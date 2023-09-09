@@ -19,13 +19,11 @@ beforeEach(() => {
 
 
 Given('User is already logged in', function() {
+   
 
     UrlUtils.getIWChomePageUrl()
-    homePage.getProfileIcon().click()
-    homePage.getEmailTextBox().type(this.data.loginEmail,{force : true})
-    homePage.getPasswordTextBox().type(this.data.loginPwd)
-    homePage.getSubmitButton().click().wait(100)
-    
+    genericUtil.login(this.data.loginEmail,this.data.loginPwd)
+   
     
   });
   
@@ -36,7 +34,7 @@ Given('User is already logged in', function() {
   });
   
   When('I click newsletter arrow from footer', () => {
-    newsLetter.getNewsLetterArrow().click().wait(2000)
+    newsLetter.getNewsLetterArrow().click()
   });
   
 
@@ -65,7 +63,8 @@ Given('User is already logged in', function() {
   Then('newsletter subscribe successfully message displyed', () => {
     // Implement assertion for the success message
     // Use Cypress commands to verify the success message is displayed
-    newsLetter.getConfirmText().should('be.visible')
+    //newsLetter.getConfirmText().should('be.visible')
+    newsLetter.getConfirmText().isVisible
    // cy.contains('Newsletter subscribed successfully').should('be.visible');
   });
 

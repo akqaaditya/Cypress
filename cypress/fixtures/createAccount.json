@@ -9,5 +9,12 @@
   "confrimPwd" : "Test1234",
   "expectedText" : "JOIN NOW",
   "imageUrl": "assets/images/qa_slide_new.png",
-  "tagName" : "src"
+  "tagName" : "src",
+  "pdpUrl" : "https://qa-pub-iwc.akqa.technology/us/en/watch-collections-new/portofino/iw356501-portofino-a-by-bernhard.html",
+  "ccNumber" : "36006666333344",
+  "expiryDate" :"0330",
+  "cvvNumber" : "737",
+  "nameOnCard" : "Test"
+
+
 }

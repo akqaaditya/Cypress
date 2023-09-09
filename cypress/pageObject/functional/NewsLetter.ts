@@ -10,8 +10,6 @@ newsLetterSubscribe = "input[value='Subscribe']",
 confirmText = "div[class='iwc-newsletterregister-success-block iwc-newsletterregister-regular-success'] div[class='iwc-newsletterregister-success-heading']",
 newsEmailBox ='#iwc-fnl-email'
 
-
-
 class NewsLetterRegister {
 
 getNewsLetterArrow = () => {
