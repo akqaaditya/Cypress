@@ -49,10 +49,16 @@ Given('User is already logged in', function() {
   });
   
   When('User Enter Credit Card details', function()  {
-    cy.wait(20000);
-  checkout.getCcNumber().click().type('36006666333344',{force :true});
-  checkout.getExpireyDate().click().type(this.data.expiryDate,{force:true});
-  //checkout.getCvcCode().type(this.data.cvvNumber);
+  // cy.wait(20000).iframe('js-iframe');
+    cy.wait(20000) // Wait for 20 seconds
+  //.get('input[data-fieldtype="encryptedCardNumber"][aria-label="Card number"]') // Replace with the actual CSS selector
+  // Ensure the element is enabled (optional)
+  //.type('1234567890');
+
+  
+  checkout.getCcNumber().type(this.data.ccNumber,{force :true});
+  //checkout.getExpireyDate().click().type(this.data.expiryDate,{force:true});
+  checkout.getCvcCode().type(this.data.cvvNumber);
   //checkout.getCardName().type(this.data.nameOnCard)
     
   });
@@ -66,6 +72,15 @@ Given('User is already logged in', function() {
     // You can use Cypress commands and assertions here
   });
   
+  And('User select paypal radio button',  () =>{
+
+
+  });
+
+  And('User click on Pay paypal Button',  () =>{
+
+
+  });
   
   
   
