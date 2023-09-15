@@ -6,81 +6,56 @@ import AddressBook from '../../../../pageObject/functional/addressBook'
 import genericUtil from '../../../../utils/genericUtil'
 import UrlUtils from '../../../../utils/pageUrlUtil'
 
-
 const homePage = new HomePage()
 
 const addressBook = new AddressBook ()
 
-beforeEach(() => {
-    cy.fixture('createAccount.json').then(function (data) {
-      this.data = data
-    })
+beforeEach(() =>{
+  cy.fixture('createAccount.json').then(function (data) {
+    this.data = data
+  })
+  cy.fixture('addressBook.json').then(function (addressdata) {
+    this.addressdata = addressdata
+  })
+
   });
-
-Given('User is already logged in', function() {
-
+ Given('User is already logged in', function() {
     UrlUtils.getIWChomePageUrl()
-    genericUtil.login(this.data.loginEmail,this.data.loginPwd)
-  
-   
+    genericUtil.login(this.data.loginEmail,this.data.loginPwd) 
   });
   
-  When('user click on my profile icon and select addressbook', () => {
+  When('User click on my profile icon and select addressbook', () => {
 
-    addressBook.getprofile().click().wait(100);
+    addressBook.getprofile().click().wait(1000);
 
     addressBook.getAddressLink().click();
     
   });
   
-  When('the user clicks on the Add Address button', () => {
-    addressBook.getAddAddressCta().click().wait(300)
+  When('The user clicks on the Add Address button', () => {
+    addressBook.getAddAddressCta().click({timeout:3000})
   });
   
+  When('User enter the details',function() {
 
-  When('the user selects the salutation from the drop-down as {string}', (salutation) => {
+    addressBook.getResidence().type(this.addressdata.Addresslabel)
+    addressBook.getSalutation().select("Mr.")
+    addressBook.getFirstName().type(this.addressdata.firstName)
+    addressBook.getLastName().type(this.addressdata.lastName)
+    addressBook.getStreetNumber().type(this.addressdata.streetNumber)
+    addressBook.getStreetName().type(this.addressdata.streetName)
+    addressBook.getCity().type(this.addressdata.city)
+    addressBook.getState().select(this.addressdata.state)
+    addressBook.getZipCode().type(this.addressdata.zipCode)
+    addressBook.getPhone().type(this.addressdata.phoneNumber)
 
-    addressBook.getResidence().type('home')
-    addressBook.getSalutation().select(salutation)
-    //cy.get('select[name="salutation"]').select(salutation);
   });
   
-  When('user enter {string} as the first name', (firstName) => {
-    addressBook.getFirstName().type(firstName)
+  When('The user clicks on the Save Address button', () => {
+    addressBook.getSubmit().click({timeout:3000})
   });
   
-  When('user enter {string} as the last name', (lastName) => {
-    addressBook.getLastName().type(lastName)
-  });
-  
-  When('user enter {string} as the street number', (streetNumber) => {
-    addressBook.getStreetNumber().type(streetNumber)
-  });
-  
-  When('user enter {string} as the street name', (streetName) => {
-    addressBook.getStreetName().type(streetName)
-  });
-  
-  When('user enter {string} as the city', (city) => {
-    addressBook.getCity().type(city)
-  });
-  
-  When('user select {string} as the state', (state) => {
-    addressBook.getState().select(state)
-  });
-  
-  When('user enter {string} as the zip code', (zipCode) => {
-    addressBook.getZipCode().type(zipCode)
-  });
-  
-  When('user enter {string} as the phone number', (phoneNumber) => {
-    addressBook.getPhone().type(phoneNumber)
-  });
-  
-  When('the user clicks on the Save Address button', () => {
-    addressBook.getSubmit().click().wait(200)
-  });
-  
-  Then('a success message should be displayed', () => {
+  Then('A success message should be displayed', () => {
     addressBook.getconfirm().should('be.visible')
   });
+
