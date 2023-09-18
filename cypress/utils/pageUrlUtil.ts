@@ -26,5 +26,10 @@ class UrlUtils {
       cy.visit(url)
     })
   }
+  static getIWCPdpUrl() {
+    return this.getUrlFromJson(Cypress.env('environment'), 'iwcPdpPage').then((url) =>{
+      cy.visit(url)
+    })
+  }
 }
 export default UrlUtils

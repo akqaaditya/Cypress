@@ -1,0 +1,12 @@
+{
+ "Addresslabel" : "home",  
+"Salutation" :"Mr",
+"firstName" : "Test",
+"lastName" : "user",
+"streetNumber" : "201",
+"streetName" : "Harrison st.",
+"city" : "San Fransisco",
+"state" : "California",
+"zipCode" : "94105",
+"phoneNumber" : "9886467656"
+}
