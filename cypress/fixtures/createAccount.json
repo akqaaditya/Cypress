@@ -9,6 +9,6 @@
   "confrimPwd" : "Test1234",
   "expectedText" : "JOIN NOW",
   "imageUrl": "assets/images/qa_slide_new.png",
-  "tagName" : "src"
-  
+  "tagName" : "src",
+  "confirmtextmessage" : "Your message has been sent successfully."   
 }

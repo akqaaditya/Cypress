@@ -10,12 +10,14 @@ const homePage = new HomePage()
 
 const addressBook = new AddressBook ()
 
+let addressData
+
 beforeEach(() =>{
   cy.fixture('createAccount.json').then(function (data) {
     this.data = data
   })
   cy.fixture('addressBook.json').then(function (addressdata) {
-    this.addressdata = addressdata
+    addressData = addressdata
   })
 
   });
@@ -38,16 +40,16 @@ beforeEach(() =>{
   
   When('User enter the details',function() {
 
-    addressBook.getResidence().type(this.addressdata.Addresslabel)
+    addressBook.getResidence().type(addressData.Addresslabel)
     addressBook.getSalutation().select("Mr.")
-    addressBook.getFirstName().type(this.addressdata.firstName)
-    addressBook.getLastName().type(this.addressdata.lastName)
-    addressBook.getStreetNumber().type(this.addressdata.streetNumber)
-    addressBook.getStreetName().type(this.addressdata.streetName)
-    addressBook.getCity().type(this.addressdata.city)
-    addressBook.getState().select(this.addressdata.state)
-    addressBook.getZipCode().type(this.addressdata.zipCode)
-    addressBook.getPhone().type(this.addressdata.phoneNumber)
+    addressBook.getFirstName().type(addressData.firstName)
+    addressBook.getLastName().type(addressData.lastName)
+    addressBook.getStreetNumber().type(addressData.streetNumber)
+    addressBook.getStreetName().type(addressData.streetName)
+    addressBook.getCity().type(addressData.city)
+    addressBook.getState().select(addressData.state)
+    addressBook.getZipCode().type(addressData.zipCode)
+    addressBook.getPhone().type(addressData.phoneNumber)
 
   });
   
