@@ -1,6 +1,6 @@
 /// <reference types="Cypress" />
 import { Given, When, Then, And } from 'cypress-cucumber-preprocessor/steps'
-import { contains } from 'cypress/types/jquery'
+
 import HomePage from '../../../../pageObject/functional/homePage'
 import NewsLetterRegister from '../../../../pageObject/functional/NewsLetter'
 import genericUtil from '../../../../utils/genericUtil'
@@ -11,16 +11,18 @@ const newsLetter = new NewsLetterRegister()
 const homePage = new HomePage()
 // runs once before all tests in the block
 
+let ndata
 
 beforeEach(() => {
   cy.fixture('createAccount.json').then(function (data) {
-    this.data = data
+    
+    ndata = data
   })
 });
 
 Given('User is already logged in', function() {
     UrlUtils.getIWChomePageUrl()
-    genericUtil.login(this.data.loginEmail,this.data.loginPwd)
+    genericUtil.login(ndata.loginEmail,ndata.loginPwd)
   });
   
   Given('I navigate to the homepage', () => {
@@ -34,14 +36,14 @@ Given('User is already logged in', function() {
   });
   
   And ('I enter email',function(){
-   newsLetter.enterEmail().type(this.data.email);
+   newsLetter.enterEmail().type(ndata.email);
 
   });
   
   And ('I enter deatils in the form',function(){
     
-    newsLetter.getFirstName().click().type(this.data.firstName)
-    newsLetter.getLastName().click().type(this.data.lastName)
+    newsLetter.getFirstName().click().type(ndata.firstName)
+    newsLetter.getLastName().click().type(ndata.lastName)
    
   });
   
@@ -50,11 +52,12 @@ Given('User is already logged in', function() {
   });
   
   When('I click on subscribe button', () => {
-    newsLetter.getSubscribeCta().click().wait(2000)
+    newsLetter.getSubscribeCta().click()
   });
   
   Then('newsletter subscribe successfully message displyed', () => {
-    newsLetter.getConfirmText().should('have.text', "Your message has been sent successfully.")
+     
+    cy.shouldHaveText(newsLetter.getConfirmText(),"Your message has been sent successfully.")
    
   });
 

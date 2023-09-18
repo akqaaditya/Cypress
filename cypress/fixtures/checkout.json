@@ -1,8 +1,9 @@
 {
 
     "ccNumber" : "36006666333344",
-    "expiryDate" :"07/30",
+    "expiryDate" :"0730",
     "cvvNumber" : "737",
-    "nameOnCard" : "Test"
+    "nameOnCard" : "Test",
+    "confirmtext" : "\n\t\t\t\t\tThank You!\n\t\t\t\t"
 
 }
