@@ -27,7 +27,7 @@ Given('User is already logged in', function() {
   });
   
   Given('User Redirect to PDP URL', function() {
-    
+    cy.wait(3000)
     UrlUtils.getIWCPdpUrl()
   });
   
@@ -53,19 +53,26 @@ Given('User is already logged in', function() {
 
     cy.get('iframe').eq(0).then(($iframe) => {
     const iframe = $iframe.contents();
-    cy.wrap(iframe.find('input[aria-label="Card number"]')).type(checkOutData.ccNumber);
+    cy.wrap(iframe.find(checkout.getCcNumber())).type(checkOutData.ccNumber);
    
     });
+      
+    checkout.getExpireyDate().then(($iframe) => {
 
-   
-    cy.get('iframe[title="Iframe for secured card expiry date"]').then(($iframe) => {
-    const iframe = $iframe.contents();
-    cy.wrap(iframe.find('input[aria-label="Expiry date"]')).type("03/30");
+   // cy.get('iframe[title="Iframe for secured card expiry date"]').then(($iframe) => {
+     const iframe = $iframe.contents();
+     cy.wrap(iframe.find(checkout.getExpiryinput())).type(checkOutData.expiryDate)
+
+
+    //cy.wrap(iframe.find('input[aria-label="Expiry date"]')).type("03/30");
     });
-
-    cy.get('iframe[title="Iframe for secured card security code"]').then(($iframe) => {
-    const iframe = $iframe.contents();
-    cy.wrap(iframe.find('input[aria-label="Security code"]')).type(checkOutData.cvvNumber);
+   
+    checkout.getCvcCode().then(($iframe) => {
+      const iframe = $iframe.contents();
+    //cy.get('iframe[title="Iframe for secured card security code"]').then(($iframe) => {
+    
+      cy.wrap(iframe.find(checkout.getCvvinput())).type(checkOutData.cvvNumber)
+   // cy.wrap(iframe.find(checkout.getCvvinput())).type(checkOutData.cvvNumber);
       
     });
         
@@ -76,7 +83,7 @@ Given('User is already logged in', function() {
   });
   
   Then('User Verify order successfully placed', function()  {
-    cy.shouldHaveText(checkout.getorderconfirmation(),checkOutData.confirmtext)
+    cy.shouldContainsText(checkout.getorderconfirmation(),checkOutData.confirmtext)
 
   });
   

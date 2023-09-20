@@ -4,6 +4,6 @@
     "expiryDate" :"0730",
     "cvvNumber" : "737",
     "nameOnCard" : "Test",
-    "confirmtext" : "\n\t\t\t\t\tThank You!\n\t\t\t\t"
+    "confirmtext" : "Thank You!"
 
 }

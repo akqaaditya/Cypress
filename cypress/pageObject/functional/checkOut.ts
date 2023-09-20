@@ -5,12 +5,16 @@ checkOut= "button[title='Checkout']",
 deliveryOpition = "input[value='Choose Delivery Options']",
 ccNum = "//div[@class='gsf-holder']//input[starts-with(@id, 'adyen-checkout-encryptedCardNumber')]",
 adfrmaeccnum = "iframe[title='Iframe for secured card number']",
-expireyDate = '.adyen-checkout__field__exp-date > .adyen-checkout__label > .adyen-checkout__input-wrapper > .adyen-checkout__input',
-cvccode =    "input[aria-label='Security code']",                     
+expireyDate = "iframe[title='Iframe for secured card expiry date']",
+cvccode =    "iframe[title='Iframe for secured card security code']",                     
 nameOncard ="input[name='holderName']",
 payCta ="//button[@class='adyen-checkout__button adyen-checkout__button--pay']",
 selectpaypal = "//li[@class='adyen-checkout__payment-method DropinComponent-module_adyen-checkout__payment-method__nWdwg adyen-checkout__payment-method--paypal adyen-checkout__payment-method--credit paypal-9211262e-f37a-4d86-946d-ec1c1bb9f3a7 ']//div[@class='adyen-checkout__payment-method__header']",
-orderconfirmation = ".base-ocmh-title"
+orderconfirmation = ".base-ocmh-title",
+cardcss = "input[aria-label='Card number']",
+expiryinput = "input[aria-label='Expiry date']",
+cvvInput = "input[aria-label='Security code']"
+
 
 
 class CheckOut {
@@ -32,13 +36,13 @@ class CheckOut {
     }
 
 
-    getCcNumber = function() {
+    getCcNumber = () => {
      
-        return cy.xpath(ccNum)
+        return cardcss
     
     }
     getExpireyDate = () => {
-     
+
         return cy.get(expireyDate)
     
     }
@@ -64,6 +68,16 @@ class CheckOut {
   
     return orderconfirmation
 
+  }
+  getExpiryinput = () =>{
+  
+    return expiryinput
+
+  }
+
+  getCvvinput = () =>{
+  
+    return cvvInput
   }
 
 }
