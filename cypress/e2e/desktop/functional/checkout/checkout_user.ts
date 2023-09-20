@@ -9,13 +9,14 @@ import UrlUtils from '../../../../utils/pageUrlUtil'
 const checkout = new CheckOut()
 const homePage = new HomePage()
 
+let checkOutData
 beforeEach(() => {
     cy.fixture('createAccount.json').then(function (data) {
       this.data = data
     })
 
      cy.fixture('checkout.json').then(function(checkoutdata){
-     this.checkoutdata =checkoutdata
+      checkOutData =checkoutdata
      })
   });
 
@@ -26,7 +27,7 @@ Given('User is already logged in', function() {
   });
   
   Given('User Redirect to PDP URL', function() {
-    cy.wait(3000)
+    
     UrlUtils.getIWCPdpUrl()
   });
   
@@ -48,41 +49,34 @@ Given('User is already logged in', function() {
   });
   
   When('User Enter Credit Card details', function()  {
-    cy.wait(30000);
+    cy.wait(25000);
+
     cy.get('iframe').eq(0).then(($iframe) => {
     const iframe = $iframe.contents();
-    cy.wrap(iframe.find('input[aria-label="Card number"]')).type(this.checkoutdata.ccNumber);
-    //cy.wrap(iframe.find('input[aria-label="Expiry date"]')).type(this.checkoutdata.expireDate);
-    //cy.wrap(iframe.find('input[aria-label="Security code"]')).type(this.checkoutdata.cvvNumber);
-    //cy.wrap(iframe.find('input[name="holderName"]')).type(this.checkoutdata.nameOnCard);
-    // Now you can interact with elements inside the iframe using iframe.find() or other Cypress commands
-    //const newa = iframe.('input[aria-label="Card number"]')
-    //cy.get(newa).type(this.checkoutdata.ccNumber)
-    // iframe.find('#input[aria-label="Card number"]').type('333333333333',{force :true});
+    cy.wrap(iframe.find('input[aria-label="Card number"]')).type(checkOutData.ccNumber);
+   
     });
-    cy.get('iframe').eq(1).then(($iframe) => {
-      const iframe = $iframe.contents();
-      cy.wrap(iframe.find('input[aria-label="Expiry date"]')).type(this.checkoutdata.expireDate);
-      //cy.wrap(iframe.find('input[aria-label="Security code"]')).type(this.checkoutdata.cvvNumber);
-      //cy.wrap(iframe.find('input[name="holderName"]')).type(this.checkoutdata.nameOnCard);
-      // Now you can interact with elements inside the iframe using iframe.find() or other Cypress commands
-      //const newa = iframe.('input[aria-label="Card number"]')
-      //cy.get(newa).type(this.checkoutdata.ccNumber)
-      // iframe.find('#input[aria-label="Card number"]').type('333333333333',{force :true});
-      });
 
-  //checkout.getCcNumber().click().type(this.checkoutdata.ccNumber,{force :true});
-  //checkout.getExpireyDate().click().type(this.checkoutdata.expiryDate,{force:true});
-  //checkout.getCvcCode().type(this.checkoutdata.cvvNumber);
-  //checkout.getCardName().type(this.checkoutdata.nameOnCard)  
+   
+    cy.get('iframe[title="Iframe for secured card expiry date"]').then(($iframe) => {
+    const iframe = $iframe.contents();
+    cy.wrap(iframe.find('input[aria-label="Expiry date"]')).type("03/30");
+    });
+
+    cy.get('iframe[title="Iframe for secured card security code"]').then(($iframe) => {
+    const iframe = $iframe.contents();
+    cy.wrap(iframe.find('input[aria-label="Security code"]')).type(checkOutData.cvvNumber);
+      
+    });
+        
   });
 
   When('User click on Pay Button', () => {
     checkout.getSubmitPaymentCC().click()
   });
   
-  Then('User Verify order successfully placed', () => {
-    // Add code to verify that the order has been successfully placed
-    // You can use Cypress commands and assertions here
+  Then('User Verify order successfully placed', function()  {
+    cy.shouldHaveText(checkout.getorderconfirmation(),checkOutData.confirmtext)
+
   });
   

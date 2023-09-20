@@ -54,7 +54,7 @@ enterEmail = () => {
 
 getConfirmText = () => {
 
-   return cy.get(confirmText)
+   return confirmText
 }
 
 }
