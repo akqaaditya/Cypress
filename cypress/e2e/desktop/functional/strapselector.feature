@@ -1,0 +1,30 @@
+
+Feature: Verify strap selector
+@Sanity @Regression 
+
+Scenario: Verify Search funcionlity for strap selector
+Given User is on strap selector page
+And User enter search keyword
+When user click on the search arrow
+Then user see result are successfully loaded
+
+
+Scenario: Verify user able to search by click on collection
+Given User is on strap selector page
+When user click on collection
+Then user see result are successfully loaded
+
+Scenario: Verify add to bag for strap selector
+Given User is on strap selector page
+And User enter search keyword
+When user click on the search arrow
+Then user see result are successfully loaded
+And user click on the any thumbnail
+And user landed on buckle selection page and click on in buckle
+Then user landed on strap result page
+And user user click on add page for strap
+And User click on the Go to bag navigation banner
+And User click on checkout
+
+
+
