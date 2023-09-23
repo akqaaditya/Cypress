@@ -3,7 +3,6 @@ addToBag = "//button[normalize-space()='Add to bag']",
 goTobag = "//a[normalize-space()='Go to bag']",
 checkOut= "button[title='Checkout']",
 deliveryOpition = "input[value='Choose Delivery Options']",
-
 ccNum = "//div[@class='gsf-holder']//input[starts-with(@id, 'adyen-checkout-encryptedCardNumber')]",
 adfrmaeccnum = "iframe[title='Iframe for secured card number']",
 expireyDate = "iframe[title='Iframe for secured card expiry date']",
@@ -14,7 +13,7 @@ selectpaypal = "//li[@class='adyen-checkout__payment-method DropinComponent-modu
 orderconfirmation = ".base-ocmh-title",
 cardcss = "input[aria-label='Card number']",
 expiryinput = "input[aria-label='Expiry date']",
-cvvInput = "input[aria-label='Security code']"
+cvvInput = "input[aria-label='Security code']",
 
 
 class CheckOut {

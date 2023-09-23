@@ -3,17 +3,49 @@ const
  strapsubmit = "button[aria-label='Find Watch'][type='submit']",
  strapresultdev = ".iwc-strap-search__results-list js-strap-search-results-lis",
  prodclick = "a[title='IWIW356501 - Portofino A, by Bernhard'] figure[role='group']",
- straptypeselect = "//a[contains(@data-accessory-type,'pin')]",
- 
-
-
-
+ typeselect = "//a[contains(@data-accessory-type,'pin')]",
+ straptypeselect = 'a[data-accessory-title="PIN BUCKLE & BUTTERFLY"]',
+ selectstrap = "ul.iwc-ss-list .iwc-ss-result-product[data-ref=IWE08040]",
+ strapaddtobag = "div[class='base-checkout-addtocart base-component iwc-show'] button[name=':op']",
+ resultpresent = ".iwc-strap-search__product.js-strap-search-product[data-product-ref*='IW356501']",
+ collection = "figure[aria-label='PORTOFINO'] div[class='iwc-product-title']"
 
 
 class strapSelector {
 
+enterKeyword = () =>{
 
+   return  cy.get(strapinput)
+}
+ submitSearch = () =>{
 
+    return cy.get(strapsubmit)
+ }
+ selectRefference = () =>{
 
+    return cy.get(prodclick)
+ }
+ selectbuckletype = () =>{
+
+    return cy.get(straptypeselect)
+ }
+ selectStrap = () =>{
+
+    return cy.get(selectstrap)
+ }
+ addtobag = () =>{
+
+    return cy.get(strapaddtobag)
+ }
+ verifyresult = () =>{
+
+    return cy.get(resultpresent)
+ }
+ clickcollection = () =>{
+ return cy.get(collection)
+
+ }
 
 }
+
+export default strapSelector

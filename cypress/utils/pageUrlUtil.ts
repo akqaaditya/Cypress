@@ -31,5 +31,11 @@ class UrlUtils {
       cy.visit(url)
     })
   }
+  static getStrapFinder(){
+    return this.getUrlFromJson(Cypress.env('environment'), 'iwcStrapFinder').then((url) =>{
+    cy.visit(url)
+
+    })
+  }
 }
 export default UrlUtils

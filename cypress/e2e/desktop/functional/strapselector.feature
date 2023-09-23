@@ -21,10 +21,19 @@ When user click on the search arrow
 Then user see result are successfully loaded
 And user click on the any thumbnail
 And user landed on buckle selection page and click on in buckle
-Then user landed on strap result page
-And user user click on add page for strap
-And User click on the Go to bag navigation banner
+Then user landed on strap result page and select any strap
+And user click on add page for strap
+Then User click on the Go to bag navigation banner
 And User click on checkout
+Then user enter email
+And user click on continue
+Then user select boutique tab
+And user select boutiue and cofirm
+And user enter details billing address
+Then user click on proceed payment
+And user click on cofirm address
+
+
 
 
 
