@@ -7,6 +7,7 @@ import strapSelector from '../../../../pageObject/functional/strapSelector'
 import genericUtil from '../../../../utils/genericUtil'
 import UrlUtils from '../../../../utils/pageUrlUtil'
 import GuestCheckout from '../../../../pageObject/functional/guestCheckOut'
+import che
 
 
 const strapselector = new strapSelector()
@@ -21,7 +22,6 @@ beforeEach(() => {
     checkOutData =checkoutdata
    })
 });
-
 
 Given('User is on strap selector page', () => {
   
@@ -75,6 +75,7 @@ Then('user enter email', () => {
 });
 
 And('user click on continue', () => {
+  cy.wait(1000);
   guestcheckout.continueGuest().click();
 });
 
@@ -82,20 +83,24 @@ Then('user select boutique tab', () => {
   guestcheckout.selectBoutiqueTab().click()
 });
 
-And('user select boutique and confirm', () => {
+And('user select boutique and cofirm', () => {
   guestcheckout.SelectBoutiqueMap().click();
   guestcheckout.confirmBoutique().click();
 });
 
 And('user enter details billing address', () => {
-  guestcheckout.selectSalutation().select(checkOutData.salutation);
+ // guestcheckout.selectSalutation().select(1).invoke("val").should("eq","0001");
+ //cy.get('select').select("US");
+ guestcheckout.selectSalutation().eq(6).select(checkOutData.salutation)
+// cy.get('select').eq(6).select("0001");
+ // guestcheckout.selectSalutation().select("0001");
   guestcheckout.enterBillFirstName().click().type(checkOutData.firstname);
   guestcheckout.enterBillLastName().click().type(checkOutData.lastname);
   guestcheckout.enterBillStreet().click().type(checkOutData.streetnum);
   guestcheckout.enterBillStreetName().click().type(checkOutData.streetname);
   guestcheckout.enterBillCity().click().type(checkOutData.city)
   guestcheckout.enterBillZip().click().type(checkOutData.zipcode)
-  guestcheckout.selectState().select(checkOutData.state)
+  guestcheckout.selectState().eq(7).select(checkOutData.state)
   guestcheckout.enterBillPhone().click().type(checkOutData.phone)
 
 });
@@ -105,7 +110,43 @@ Then('user click on proceed payment', () => {
 
 });
 
-And('user click on confirm address', () => {
-  guestcheckout.confirmAddress().click()
+And('user click on cofirm address', () => {
+  guestcheckout.confirmAddress().click();
+  cy.wait(20000)
 
 });
+
+When('User Enter Credit Card details', function()  {
+  cy.wait(25000);
+
+  cy.get('iframe').eq(0).then(($iframe) => {
+  const iframe = $iframe.contents();
+  cy.wrap(iframe.find(checkout.getCcNumber())).type(checkOutData.ccNumber);
+ 
+  });
+    
+  checkout.getExpireyDate().then(($iframe) => {
+
+   const iframe = $iframe.contents();
+   cy.wrap(iframe.find(checkout.getExpiryinput())).type(checkOutData.expiryDate)
+
+  });
+ 
+  checkout.getCvcCode().then(($iframe) => {
+    const iframe = $iframe.contents();
+   cy.wrap(iframe.find(checkout.getCvvinput())).type(checkOutData.cvvNumber)
+
+    
+  });
+      
+});
+
+When('User click on Pay Button', () => {
+  checkout.getSubmitPaymentCC().click()
+});
+
+Then('User Verify order successfully placed', function()  {
+  cy.shouldContainsText(checkout.getorderconfirmation(),checkOutData.confirmtext)
+
+});
+

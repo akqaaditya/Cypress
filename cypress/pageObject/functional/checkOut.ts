@@ -13,7 +13,7 @@ selectpaypal = "//li[@class='adyen-checkout__payment-method DropinComponent-modu
 orderconfirmation = ".base-ocmh-title",
 cardcss = "input[aria-label='Card number']",
 expiryinput = "input[aria-label='Expiry date']",
-cvvInput = "input[aria-label='Security code']",
+cvvInput = "input[aria-label='Security code']"
 
 
 class CheckOut {
@@ -34,12 +34,10 @@ class CheckOut {
     
     }
 
-
     getCcNumber = () => {
      
         return cardcss
 
-    
     }
     getExpireyDate = () => {
 

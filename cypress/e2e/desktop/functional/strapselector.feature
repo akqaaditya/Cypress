@@ -28,11 +28,13 @@ And User click on checkout
 Then user enter email
 And user click on continue
 Then user select boutique tab
-And user select boutiue and cofirm
+And user select boutique and cofirm
 And user enter details billing address
 Then user click on proceed payment
 And user click on cofirm address
-
+And User Enter Credit Card details 
+And User click on Pay Button
+Then User Verify order successfully placed 
 
 
 

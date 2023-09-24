@@ -5,7 +5,7 @@ const
  prodclick = "a[title='IWIW356501 - Portofino A, by Bernhard'] figure[role='group']",
  typeselect = "//a[contains(@data-accessory-type,'pin')]",
  straptypeselect = 'a[data-accessory-title="PIN BUCKLE & BUTTERFLY"]',
- selectstrap = "ul.iwc-ss-list .iwc-ss-result-product[data-ref=IWE08040]",
+ selectstrap = "ul.iwc-ss-list .iwc-ss-result-product[data-ref=IWE06730]",
  strapaddtobag = "div[class='base-checkout-addtocart base-component iwc-show'] button[name=':op']",
  resultpresent = ".iwc-strap-search__product.js-strap-search-product[data-product-ref*='IW356501']",
  collection = "figure[aria-label='PORTOFINO'] div[class='iwc-product-title']"

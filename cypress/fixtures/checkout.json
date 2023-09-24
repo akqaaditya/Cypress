@@ -7,14 +7,14 @@
     "confirmtext" : "Thank You!",
     "straprefference" : "IWIW356501",
     "guestemail" : "guestemail@akqa.com",
-    "salutation" : "Mr.",
+    "salutation" : "0001",
     "firstname" : "Aditya",
     "lastname" : "Pare",
     "streetnum" : "201",
     "streetname" : "Harrison st.",
     "city" : "San Fransico",
     "zipcode" : "94105",
-    "state" : "California",
+    "state" : "CA",
     "phone" : "9678456787"
 
 }
