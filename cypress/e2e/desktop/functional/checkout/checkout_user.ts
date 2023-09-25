@@ -59,20 +59,15 @@ Given('User is already logged in', function() {
       
     checkout.getExpireyDate().then(($iframe) => {
 
-   // cy.get('iframe[title="Iframe for secured card expiry date"]').then(($iframe) => {
      const iframe = $iframe.contents();
      cy.wrap(iframe.find(checkout.getExpiryinput())).type(checkOutData.expiryDate)
 
-
-    //cy.wrap(iframe.find('input[aria-label="Expiry date"]')).type("03/30");
     });
    
     checkout.getCvcCode().then(($iframe) => {
       const iframe = $iframe.contents();
-    //cy.get('iframe[title="Iframe for secured card security code"]').then(($iframe) => {
-    
-      cy.wrap(iframe.find(checkout.getCvvinput())).type(checkOutData.cvvNumber)
-   // cy.wrap(iframe.find(checkout.getCvvinput())).type(checkOutData.cvvNumber);
+     cy.wrap(iframe.find(checkout.getCvvinput())).type(checkOutData.cvvNumber)
+
       
     });
         
