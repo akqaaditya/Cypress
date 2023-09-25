@@ -2,18 +2,6 @@
 Feature: Verify strap selector
 @Sanity @Regression 
 
-Scenario: Verify Search funcionlity for strap selector
-Given User is on strap selector page
-And User enter search keyword
-When user click on the search arrow
-Then user see result are successfully loaded
-
-
-Scenario: Verify user able to search by click on collection
-Given User is on strap selector page
-When user click on collection
-Then user see result are successfully loaded
-
 Scenario: Verify add to bag for strap selector
 Given User is on strap selector page
 And User enter search keyword
@@ -31,11 +19,21 @@ Then user select boutique tab
 And user select boutique and cofirm
 And user enter details billing address
 Then user click on proceed payment
-And user click on cofirm address
+And user click on confirm address
 And User Enter Credit Card details 
 And User click on Pay Button
 Then User Verify order successfully placed 
 
 
+Scenario: Verify Search funcionlity for strap selector
+Given User is on strap selector page
+And User enter search keyword
+When user click on the search arrow
+Then user see result are successfully loaded
 
+
+Scenario: Verify user able to search by click on collection
+Given User is on strap selector page
+When user click on collection
+Then user see result are successfully loaded
 

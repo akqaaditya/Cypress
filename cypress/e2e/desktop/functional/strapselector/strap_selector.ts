@@ -1,19 +1,14 @@
 
 /// <reference types="Cypress" />
 import { Given, When, Then, And } from 'cypress-cucumber-preprocessor/steps'
-import HomePage from '../../../../pageObject/functional/homePage'
 import CheckOut from '../../../../pageObject/functional/checkOut'
 import strapSelector from '../../../../pageObject/functional/strapSelector'
-import genericUtil from '../../../../utils/genericUtil'
 import UrlUtils from '../../../../utils/pageUrlUtil'
 import GuestCheckout from '../../../../pageObject/functional/guestCheckOut'
-
-
 
 const strapselector = new strapSelector()
 const checkout = new CheckOut()
 const guestcheckout = new GuestCheckout()
-
 
 let checkOutData
 beforeEach(() => {
@@ -34,19 +29,21 @@ And('User enter search keyword', () => {
 
 When('user click on the search arrow', () => {
   strapselector.submitSearch().click()
-  cy.wait(10000)
+
 });
 
 Then('user see result are successfully loaded', function() {
-  strapselector.verifyresult().should('be.visible');
+ cy.isVisible(strapselector.verifyresult())
+
 });
 
 When('user click on collection', () => {
   strapselector.clickcollection().click()
 });
 
-And('user click on the any thumbnail', () => {
-  strapselector.selectRefference().first().click();
+And('user click on the any thumbnail', function()  {
+  cy.clickFirstProduct(strapselector.selectProductLink());
+
 });
 
 And('user landed on buckle selection page and click on in buckle', () => {
@@ -75,7 +72,7 @@ Then('user enter email', () => {
 });
 
 And('user click on continue', () => {
-  cy.wait(1000);
+
   guestcheckout.continueGuest().click();
 });
 
@@ -89,14 +86,14 @@ And('user select boutique and cofirm', () => {
 });
 
 And('user enter details billing address', () => {
- guestcheckout.selectSalutation().eq(6).select(checkOutData.salutation)
+  guestcheckout.selectSalutation().select(checkOutData.salutation)
   guestcheckout.enterBillFirstName().click().type(checkOutData.firstname);
   guestcheckout.enterBillLastName().click().type(checkOutData.lastname);
   guestcheckout.enterBillStreet().click().type(checkOutData.streetnum);
   guestcheckout.enterBillStreetName().click().type(checkOutData.streetname);
   guestcheckout.enterBillCity().click().type(checkOutData.city)
   guestcheckout.enterBillZip().click().type(checkOutData.zipcode)
-  guestcheckout.selectState().eq(7).select(checkOutData.state)
+  guestcheckout.selectState().select(checkOutData.state)
   guestcheckout.enterBillPhone().click().type(checkOutData.phone)
 
 });
@@ -106,7 +103,7 @@ Then('user click on proceed payment', () => {
 
 });
 
-And('user click on cofirm address', () => {
+And('user click on confirm address', () => {
   guestcheckout.confirmAddress().click();
   cy.wait(20000)
 

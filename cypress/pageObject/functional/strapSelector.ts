@@ -10,7 +10,6 @@ const
  resultpresent = ".iwc-strap-search__product.js-strap-search-product[data-product-ref*='IW356501']",
  collection = "figure[aria-label='PORTOFINO'] div[class='iwc-product-title']"
 
-
 class strapSelector {
 
 enterKeyword = () =>{
@@ -25,6 +24,10 @@ enterKeyword = () =>{
 
     return cy.get(prodclick)
  }
+ selectProductLink = () =>{
+
+   return prodclick
+}
  selectbuckletype = () =>{
 
     return cy.get(straptypeselect)
@@ -39,7 +42,7 @@ enterKeyword = () =>{
  }
  verifyresult = () =>{
 
-    return cy.get(resultpresent)
+    return resultpresent
  }
  clickcollection = () =>{
  return cy.get(collection)

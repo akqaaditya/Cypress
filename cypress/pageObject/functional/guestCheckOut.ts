@@ -7,7 +7,7 @@ boutiquetab =".base-cods-link[aria-controls='tab-boutique-pickup']",
 qaboutique = '[title="IWC SCHAFFHAUSEN FLAGSHIP BOUTIQUE - BEVERLY HILLS"] > img',
 selectboutique = '[title="Test BTQ"] > img',
 confrimboutique = ".base-cbpc-confirm.base-forms-button",
-billsalutation = "select",
+billsalutation = "//select[@id='checkout-boutique-pickup-guest-user-form_billing.salutation']",
 billfirstname = "input[id='checkout-boutique-pickup-guest-user-form_billing.firstname']",
 billlastname = "input[id='checkout-boutique-pickup-guest-user-form_billing.lastname']",
 billstreetnumber = "input[id='checkout-boutique-pickup-guest-user-form_billing.streetnumber']",
@@ -15,7 +15,7 @@ billstreetname = "input[id='checkout-boutique-pickup-guest-user-form_billing.str
 billcity = "input[id='checkout-boutique-pickup-guest-user-form_billing.city']",
 billingzip ="//input[@id='checkout-boutique-pickup-guest-user-form_billing.zip']",
 billingphone = "//input[@id='checkout-boutique-pickup-guest-user-form_billing.phone']",
-billstate = "select",
+billstate = "//select[@id='checkout-boutique-pickup-guest-user-form_billing.state']",
 proccedpayment = "input[value='Save Billing Address']",
 confirmaddress = "//div[contains(@class,'base-lightbox-content auto-test-lightbox-content')]//button[contains(@type,'button')][normalize-space()='Confirm Address']"
 
@@ -45,7 +45,7 @@ confirmBoutique = () => {
 }
 selectSalutation = () => {
 
-    return  cy.get(billsalutation)
+    return  cy.xpath(billsalutation)
     
 }
 enterBillFirstName = () => {
@@ -86,7 +86,7 @@ confirmAddress = () => {
 }
 selectState = () => {
 
-    return  cy.get(billstate)
+    return  cy.xpath(billstate)
 }
 
 }
