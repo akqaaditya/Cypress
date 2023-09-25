@@ -23,6 +23,7 @@ import 'cypress-real-events/support'
 import 'cypress-xpath'
 import 'cypress-mochawesome-reporter/register'
 import 'cypress-iframe'
+import './plpcommands'
 // Alternatively you can use CommonJS syntax:
 // require('./commands')
 

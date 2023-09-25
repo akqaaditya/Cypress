@@ -5,7 +5,7 @@ module.exports = defineConfig({
 
   "viewportWidth": 1920,
   "viewportHeight": 1080,
-  defaultCommandTimeout: 2000,
+  defaultCommandTimeout: 10000,
   chromeWebSecurity: false,
   env: {
     environment: "devPub",

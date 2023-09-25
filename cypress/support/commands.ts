@@ -60,6 +60,7 @@ declare global {
       iframeElementhasText(iFrameselector:string,iframeElement:string, expectedText:string): Chainable<Element>
       iFrameattributeIsPresent(iFrameselector: string, iframeElement: string,attributeName:string, attributeValue: string): Chainable<Element>
       setViewport(deviceType:string):void
+      clickFirstProduct(Product:string):void
     }
 
     interface JQuery {
