@@ -7,7 +7,7 @@ import strapSelector from '../../../../pageObject/functional/strapSelector'
 import genericUtil from '../../../../utils/genericUtil'
 import UrlUtils from '../../../../utils/pageUrlUtil'
 import GuestCheckout from '../../../../pageObject/functional/guestCheckOut'
-import che
+
 
 
 const strapselector = new strapSelector()
@@ -89,11 +89,7 @@ And('user select boutique and cofirm', () => {
 });
 
 And('user enter details billing address', () => {
- // guestcheckout.selectSalutation().select(1).invoke("val").should("eq","0001");
- //cy.get('select').select("US");
  guestcheckout.selectSalutation().eq(6).select(checkOutData.salutation)
-// cy.get('select').eq(6).select("0001");
- // guestcheckout.selectSalutation().select("0001");
   guestcheckout.enterBillFirstName().click().type(checkOutData.firstname);
   guestcheckout.enterBillLastName().click().type(checkOutData.lastname);
   guestcheckout.enterBillStreet().click().type(checkOutData.streetnum);
@@ -117,8 +113,7 @@ And('user click on cofirm address', () => {
 });
 
 When('User Enter Credit Card details', function()  {
-  cy.wait(25000);
-
+  
   cy.get('iframe').eq(0).then(($iframe) => {
   const iframe = $iframe.contents();
   cy.wrap(iframe.find(checkout.getCcNumber())).type(checkOutData.ccNumber);
