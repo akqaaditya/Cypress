@@ -81,4 +81,37 @@ Given('User is already logged in', function() {
     cy.shouldContainsText(checkout.getorderconfirmation(),checkOutData.confirmtext)
 
   });
+
+  And ('User select paypal radio button', () =>{
+   
+  checkout.selectPayapRadioButton().click();
+
+  });
+
+  When('User clicks on the "Pay with PayPal button', () => {
+
+    checkout.selectPaypalContinueCta().then(($iframe) => {
+
+      const iframe = $iframe.contents();
+      cy.wrap(iframe.find(checkout.paypalConinue())).click()
+      checkout.selectPaypalContinueCta()
+ 
+     });
+    
+  });
+  
+  When('User enters PayPal credentials', () => {
+    
+ checkout.enterPaypalUserName().type(checkOutData.paypaluser);
+ checkout.enterPaypalPassword().type(checkOutData.paypalpassword)
+   
+  });
+  
+  When('User clicks "Continue"', () => {
+
+    checkout.paypalLogin().click();
+    checkout.paypalSubmit().click()
+  
+  });
+  
   
