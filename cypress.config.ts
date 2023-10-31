@@ -11,11 +11,16 @@ module.exports = defineConfig({
     environment: "devPub",
   },
 
-  reporter: 'mochawesome',
+  
+
   reporterOptions: {
     reportPageTitle: 'Execution Report',
+    reportFilename: "[status]_[datetime]-[name]-report",
+    timestamp: "longDate",
+    overwrite: false,
     charts: true,
-    html: true
+    html: true,
+    trashAssetsBeforeRuns: true
   },
 
   e2e: {
@@ -27,4 +32,5 @@ module.exports = defineConfig({
     },
     specPattern:'cypress/e2e/**/*.feature',
   },
+  
 });

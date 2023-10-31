@@ -14,15 +14,12 @@ cardcss = "input[aria-label='Card number']",
 expiryinput = "input[aria-label='Expiry date']",
 cvvInput = "input[aria-label='Security code']",
 paypalradio = "button[aria-label='PayPal']",
-paypalcontinue = "iframe[title='PayPal']",
+paypalcontinue = "div[aria-label='PayPal']",
 paypalusername = "#email",
 paypalpassword = "#password",
-paylogin = "#btnLogin",
+paylogin = "#btnNext",
 paypalsubmit = "#payment-submit-btn",
-continuepaypal = "div[[aria-label='PayPal']"
-
-
-
+continuepaypal = "iframe[class='component-frame visible']"
 class CheckOut {
 
 
@@ -92,12 +89,12 @@ class CheckOut {
   }
   selectPaypalContinueCta = () =>{
  
-    return cy.get(paypalcontinue)
+    return (paypalcontinue)
 
   }
    enterPaypalUserName = () =>{
       
-    return cy.get(paypalusername)
+    return cy.get(paypalusername).click()
 
    }
    enterPaypalPassword = () =>{
@@ -117,9 +114,11 @@ class CheckOut {
    }
    paypalConinue = () =>{
 
-    return cy.get(continuepaypal)
+    return cy.get (continuepaypal)
 
    }
+
+
 
  
 

@@ -8,5 +8,9 @@
       "moduleResolution": "node",
       "types": ["cypress","node","cypress-xpath","cypress-cucumber-preprocessor/steps","cypress-mochawesome-reporter"],  
     },
-    "include": ["**/*.ts","./node_modules/cypress","cypress/**/*.ts","cypress/support/index.js","cypress/plugins/index.ts","cy-verify-downloads"]
-}
+    "include": ["**/*.ts","./node_modules/cypress","cypress/**/*.ts","cypress/support/index.js","cypress/plugins/index.ts","cy-verify-downloads"],
+    "chromeWebSecurity": false
+
+  }
+
+
