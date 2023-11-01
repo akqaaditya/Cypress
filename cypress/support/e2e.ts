@@ -24,6 +24,7 @@ import 'cypress-xpath'
 import 'cypress-mochawesome-reporter/register'
 import 'cypress-iframe'
 import './plpcommands'
+import './windowSwitch'
 // Alternatively you can use CommonJS syntax:
 // require('./commands')
 

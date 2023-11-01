@@ -12,9 +12,14 @@ payCta ="//button[@class='adyen-checkout__button adyen-checkout__button--pay']",
 orderconfirmation = ".base-ocmh-title",
 cardcss = "input[aria-label='Card number']",
 expiryinput = "input[aria-label='Expiry date']",
-cvvInput = "input[aria-label='Security code']"
-
-
+cvvInput = "input[aria-label='Security code']",
+paypalradio = "button[aria-label='PayPal']",
+paypalcontinue = "div[aria-label='PayPal']",
+paypalusername = "#email",
+paypalpassword = "#password",
+paylogin = "#btnNext",
+paypalsubmit = "#payment-submit-btn",
+continuepaypal = "iframe[class='component-frame visible']"
 class CheckOut {
 
 
@@ -76,6 +81,46 @@ class CheckOut {
   
     return cvvInput
   }
+
+  selectPayapRadioButton = () =>{
+  
+    return cy.get(paypalradio)
+
+  }
+  selectPaypalContinueCta = () =>{
+ 
+    return (paypalcontinue)
+
+  }
+   enterPaypalUserName = () =>{
+      
+    return cy.get(paypalusername).click()
+
+   }
+   enterPaypalPassword = () =>{
+
+    return cy.get(paypalpassword)
+
+   }
+   paypalLogin = () =>{
+
+    return cy.get(paylogin)
+
+   }
+   paypalSubmit = () =>{
+
+    return cy.get(paypalsubmit)
+
+   }
+   paypalConinue = () =>{
+
+    return cy.get (continuepaypal)
+
+   }
+
+
+
+ 
 
 }
 export default CheckOut

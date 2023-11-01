@@ -24,7 +24,6 @@
 // -- This will overwrite an existing command --
 // Cypress.Commands.overwrite('visit', (originalFn, url, options) => { ... })
 
-
 declare global {
   namespace Cypress {
     interface Chainable<Subject> {
@@ -61,6 +60,13 @@ declare global {
       iFrameattributeIsPresent(iFrameselector: string, iframeElement: string,attributeName:string, attributeValue: string): Chainable<Element>
       setViewport(deviceType:string):void
       clickFirstProduct(Product:string):void
+      switchToNewWindow():void
+      capturePopup():void
+      popup(): Chainable<Element>
+      paypalFlow(email: string, password: string): void
+      iframepaypal(selector : any): Chainable<Element>
+      paypalComplete() : void
+      paypalPrice() : void
     }
 
     interface JQuery {
