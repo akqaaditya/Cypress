@@ -12,9 +12,6 @@ class ContactsUsSubmit {
   static getFnameTextBox() {
     throw new Error('Method not implemented.')
   }
-
-
-
     getFnameTextBox() {
         return cy.get(firstName).click()
     }
