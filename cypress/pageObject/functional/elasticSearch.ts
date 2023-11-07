@@ -10,16 +10,16 @@ searchCta = "button[type='submit']"
 
 class elasticSearch {
 
-getSearchIocn = () => {
+getSearchIcon = () => {
 
     return cy.xpath(searchIcon)
     
 }
-clickPrefilter = () =>{
+clickPrefilter = () => {
 
-return cy.get(preFilter)
+return cy.get(preFilter);
 
-}
+};
 
 getAppliedfilter = () => {
 

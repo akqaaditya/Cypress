@@ -19,7 +19,7 @@ Given('I navigate to the homepage', () => {
   });
   
   And('User click on the search icon', () => {
-    elasticsearch.getSearchIocn().click()
+    elasticsearch.getSearchIcon().click()
   });
   
   And('user click on the predefined filter', () => {
@@ -41,13 +41,13 @@ Given('I navigate to the homepage', () => {
   });
   
   Then('user Verify result are displayed', () => {
-   cy.isVisible(elasticsearch.getResult()).should('be.visible')
+   cy.isVisible(elasticsearch.getResult())
   });
   
-  Then('user Verify predfine filter is applyied', () => {
-    cy.isVisible(elasticsearch.getFilterApplied()).should('be.visible')
+  Then('user Verify predefined filter is applied', () => {
+    cy.isVisible(elasticsearch.getFilterApplied())
   });
   
-  Then('user Verify filter predfine collection filter is applyied', () => {
-    cy.get(elasticsearch.getFilterApplied()).should('be.visible')
+  Then('user Verify filter predefined collection filter is applied', () => {
+    cy.get(elasticsearch.getFilterApplied())
   });

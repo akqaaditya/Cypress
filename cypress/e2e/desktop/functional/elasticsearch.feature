@@ -6,14 +6,14 @@ Given I navigate to the homepage
 And User click on the search icon
 When user click on the predefined filter
 Then user Verify result are displayed
-Then user Verify predfine filter is applyied
+Then user Verify predefined filter is applied
 
 Scenario: Verify user is able to search by collection filter 
 Given I navigate to the homepage
 And User click on the search icon
 When user click on the explore by collection filter
 Then user Verify result are displayed
-Then user Verify filter predfine collection filter is applyied
+Then user Verify filter predefined collection filter is applied
 
 
 Scenario: Verify user able search by entering keyword
