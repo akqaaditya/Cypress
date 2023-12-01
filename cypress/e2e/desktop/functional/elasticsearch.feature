@@ -1,4 +1,4 @@
-Feature: Verify Elastic Search Functionlity
+Feature: Verify Elastic Search Functionality
 @Sanity @Regression search
 
 Scenario: Verify user able search from the predefined filter

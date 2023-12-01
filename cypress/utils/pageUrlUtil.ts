@@ -37,5 +37,10 @@ class UrlUtils {
 
     })
   }
+  static getIWCOutOfstockPdpUrl() {
+    return this.getUrlFromJson(Cypress.env('environment'), 'iwcOutStockPDP').then((url) =>{
+      cy.visit(url)
+    })
+  }
 }
 export default UrlUtils
