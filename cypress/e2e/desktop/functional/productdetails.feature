@@ -37,7 +37,7 @@ Scenario: Verify care your watch heading present
 Given User is on the PDP page 
 Then user verifies heading present of care your watch
 
-Scenario: Verify movment details are present 
+Scenario: Verify movement details are present 
 Given User is on the PDP page 
-When user click on the movment tab
-Then user verifies the details of movment is present
+When user click on the movement tab
+Then user verifies the details of movement is present

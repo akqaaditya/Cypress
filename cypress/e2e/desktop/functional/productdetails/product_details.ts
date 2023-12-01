@@ -78,13 +78,13 @@ cy.isVisible(productDeatils.findcareWatch())
   
 });
 
-When("user click on the movment tab", () => {
+When("user click on the movement tab", () => {
 
   productDeatils.selectMovement().click()
   
 });
 
-Then("user verifies the details of movment is present", () => {
+Then("user verifies the details of movement is present", () => {
 
 cy.isVisible(productDeatils.findMovment())
   
