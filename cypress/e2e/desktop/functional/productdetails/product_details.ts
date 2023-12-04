@@ -50,6 +50,7 @@ Then("user verifies the boutique appointment link", () => {
  
   cy.isVisible(productDeatils.findBtqAppointment())
 
+
 });
 
 Then("user verifies sustainability section present", () => {
@@ -57,6 +58,7 @@ Then("user verifies sustainability section present", () => {
   cy.get(productDeatils.findSustaibility()).scrollIntoView();
 
   cy.isVisible(productDeatils.findSustaibility())
+  
   
 });
 
