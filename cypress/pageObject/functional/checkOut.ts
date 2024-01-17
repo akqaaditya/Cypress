@@ -1,6 +1,6 @@
 const
 addToBag = "//button[normalize-space()='Add to bag']",
-goTobag = "//a[normalize-space()='Go to bag']",
+goTobag = ".iwc-notification-link",
 checkOut= "button[title='Checkout']",
 deliveryOpition = "input[value='Choose Delivery Options']",
 ccNum = "//div[@class='gsf-holder']//input[starts-with(@id, 'adyen-checkout-encryptedCardNumber')]",
@@ -63,7 +63,7 @@ class CheckOut {
   }
   getGotoBag  = () => {
 
-    return cy.xpath(goTobag)
+    return cy.get(goTobag)
   } 
 
   getorderconfirmation = () => {

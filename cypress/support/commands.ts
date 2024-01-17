@@ -67,6 +67,7 @@ declare global {
       iframepaypal(selector : any): Chainable<Element>
       paypalComplete() : void
       paypalPrice() : void
+      verifyUrl(expectedUrlPart:string): void
     }
 
     interface JQuery {

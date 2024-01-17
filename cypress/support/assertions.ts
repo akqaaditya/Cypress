@@ -76,5 +76,9 @@ Cypress.Commands.add('isVisible',selector => {
     return cy.get(selector).should("have.text", expectedText);
   });
 
+  Cypress.Commands.add('verifyUrl', (expectedUrlPart) => {
+    return cy.url().should('include', expectedUrlPart);
+  });
+
 
 
