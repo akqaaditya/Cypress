@@ -80,5 +80,9 @@ Cypress.Commands.add('isVisible',selector => {
     return cy.url().should('include', expectedUrlPart);
   });
 
+  Cypress.Commands.add('verifyTextContains', { prevSubject: true }, (subject, expectedText) => {
+    cy.wrap(subject).invoke('text').should('include', expectedText);
+  });
+
 
 

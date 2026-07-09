@@ -68,6 +68,7 @@ declare global {
       paypalComplete() : void
       paypalPrice() : void
       verifyUrl(expectedUrlPart:string): void
+      verifyTextContains(selector:any,expectedText:any):Chainable<Element>
     }
 
     interface JQuery {

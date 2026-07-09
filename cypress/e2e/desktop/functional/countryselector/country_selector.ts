@@ -38,8 +38,10 @@ Given('User is on the home page', () => {
   });
   
   Then('User verifies currency in the header', () => {
+
+    countryselector.getIcon().verifyTextContains(commondata.currencyint)
     
-   countryselector.getIcon().invoke('text').should('include',commondata.currencyint)
+   //countryselector.getIcon().invoke('text').should('include',commondata.currencyint)
   });
   
   
